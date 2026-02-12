@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Madelyn 💌</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom, #ffd6e7, #fff);
+  font-family: Arial, sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* SOBRE */
+.sobre {
+  position: relative;
+  width: 200px;
+  height: 120px;
+  margin: 100px auto 20px;
+  cursor: pointer;
+  perspective: 600px;
+}
+
+.cuerpo {
+  width: 100%;
+  height: 100%;
+  background: #ffb6d9;
+  border-radius: 10px;
+  position: absolute;
+  bottom: 0;
+}
+
+.tapa {
+  width: 100%;
+  height: 100%;
+  background: #ff9ecb;
+  position: absolute;
+  top: 0;
+  transform-origin: top;
+  transition: transform 1s ease;
+  border-radius: 10px;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+}
+
+.sobre.abierto .tapa {
+  transform: rotateX(180deg);
+}
+
+/* BRILLO */
+.brillo {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, white 0%, rgba(255,255,255,0) 70%);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sobre.abierto .brillo {
+  animation: brillar 1s ease forwards;
+}
+
+@keyframes brillar {
+  0% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.5); }
+  100% { opacity: 0; transform: scale(0); }
+}
+
+/* MENSAJE Y CARTA */
+.mensaje {
+  display: none;
+  margin-top: 20px;
+  position: relative;
+}
+
+.carta {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 400px;
+  margin: auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transform: translateY(-100px);
+  opacity: 0;
+  transition: all 1s ease;
+}
+
+.mensaje.mostrar .carta {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* PERRITOS */
+.perritos {
+  font-size: 40px;
+  margin: 10px 0;
+  animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* FOTO */
+.foto {
+  margin-top: 15px;
+  width: 250px;
+  border-radius: 15px;
+}
+
+/* BOTÓN */
+button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: #ff9ecb;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* CORAZONES */
+.corazon {
+  position: fixed;
+  top: -10px;
+  color: white;
+  animation: caer 5s linear infinite;
+  font-size: 20px;
+}
+
+@keyframes caer {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h2>Para Madelyn :3 mi amix 💌</h2>
+
+<div class="sobre" onclick="abrirCarta()">
+  <div class="brillo" style="top:20px; left:40px;"></div>
+  <div class="brillo" style="top:50px; left:120px;"></div>
+  <div class="tapa"></div>
+  <div class="cuerpo"></div>
+</div>
+
+<div class="mensaje" id="mensaje">
+  <div class="carta">
+    <div class="perritos">🐶🤍🐶</div>
+
+    <p>
+    Feliz día de la amistad amix de mi corazón, gracias por ser parte de mi vida y aunque ya no nos veamos por la distancia, quiero que sepas que eres muy importante para mí, y que siempre voy a estar para ti para lo que sea, las últimas etapas de la Uni fueron de lo mejor porque tuve la dicha de convivir contigo, ya sabes que aquí tienes a tu baboso y migajero amigo jijiji ¿siempre seremos mejores amigos Verdaad?
+    </p>
+
+    <img src="foto.jpg" class="foto">
+
+    <br>
+    <button onclick="document.getElementById('musica').play()">🎵 Activar música</button>
+  </div>
+</div>
+
+<audio id="musica" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function abrirCarta() {
+  const sobre = document.querySelector(".sobre");
+  const mensaje = document.getElementById("mensaje");
+
+  sobre.classList.add("abierto");
+
+  setTimeout(() => {
+    mensaje.style.display = "block";
+    setTimeout(() => {
+      mensaje.classList.add("mostrar");
+    }, 100);
+  }, 600);
+}
+
+function crearCorazon() {
+  const corazon = document.createElement("div");
+  corazon.classList.add("corazon");
+  corazon.innerText = "🤍";
+  corazon.style.left = Math.random() * 100 + "vw";
+  corazon.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(corazon);
+
+  setTimeout(() => {
+    corazon.remove();
+  }, 5000);
+}
+
+setInterval(crearCorazon, 500);
+</script>
+
+</body>
+</html>
